@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <!-- Tích hợp Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tích hợp Font Inter từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tích hợp icon (Lucide Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tích hợp Typed.js cho hiệu ứng gõ chữ -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+
+    <style>
+        /* CSS tùy chỉnh */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Hiệu ứng mượt mà khi cuộn trang */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hiệu ứng đổ bóng cho card dự án */
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 6px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* CSS cho hiệu ứng cuộn */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .scroll-animate.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* CSS cho link điều hướng đang hoạt động */
+        nav a.nav-active {
+            color: #4f46e5;
+            /* tương đương text-indigo-600 */
+            font-weight: 600;
+            /* tương đương font-semibold */
+        }
+
+        #mobile-menu a.nav-active {
+            background-color: #eef2ff;
+            /* tương đương bg-indigo-50 */
+            color: #4338ca;
+            /* tương đương text-indigo-700 */
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-900">Portfolio</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#hero" class="text-gray-600 hover:text-indigo-600 transition duration-300">Trang chủ</a>
+                <a href="#about" class="text-gray-600 hover:text-indigo-600 transition duration-300">Giới thiệu</a>
+                <a href="#social" class="text-gray-600 hover:text-indigo-600 transition duration-300">MXH</a>
+                <a href="#projects" class="text-gray-600 hover:text-indigo-600 transition duration-300">Dự án</a>
+                <a href="#contact" class="text-gray-600 hover:text-indigo-600 transition duration-300">Liên hệ</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#hero" class="block py-2 text-gray-600 hover:text-indigo-600">Trang chủ</a>
+            <a href="#about" class="block py-2 text-gray-600 hover:text-indigo-600">Giới thiệu</a>
+            <a href="#social" class="block py-2 text-gray-600 hover:text-indigo-600">MXH</a>
+            <a href="#projects" class="block py-2 text-gray-600 hover:text-indigo-600">Dự án</a>
+            <a href="#contact" class="block py-2 text-gray-600 hover:text-indigo-600">Liên hệ</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 pt-24">
+        <!-- Hero Section -->
+        <section id="hero"
+            class="min-h-[80vh] flex flex-col-reverse md:flex-row items-center justify-center text-center md:text-left">
+            <div class="md:w-1/2">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight scroll-animate">
+                    Xin chào, tôi là <br> <span id="typing-effect" class="text-indigo-600"></span>
+                </h1>
+                <p class="mt-4 text-lg text-gray-600 scroll-animate" style="transition-delay: 200ms;">
+                    Sinh viên Công nghệ Thông tin Khóa 27 Đại Học Bình Dương, <br>ít nói, hiếu học nhưng hơi làm biếng
+                    ꉂ(˵˃ ᗜ ˂˵)
+                </p>
+                <div class="mt-8 flex justify-center md:justify-start space-x-4 scroll-animate"
+                    style="transition-delay: 400ms;">
+                    <a href="#projects"
+                        class="bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:bg-indigo-700 transition duration-300">Xem
+                        dự án của tôi</a>
+                    <a href="#contact"
+                        class="bg-white text-gray-700 font-semibold py-3 px-6 rounded-lg border border-gray-300 hover:bg-gray-100 transition duration-300">Liên
+                        hệ</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 mb-10 md:mb-0 scroll-animate">
+                <!-- Thay thế bằng ảnh của bạn -->
+                <img src="img/avatar.png" alt="Ảnh đại diện"
+                    class="rounded-full mx-auto shadow-2xl w-64 h-64 md:w-80 md:h-80 object-cover">
+            </div>
+
+        </section>
+        <!-- about section -->
+        <section id="about" class="py-20">
+            <h2 class="text-4xl font-bold text-center mb-12 scroll-animate">Giới thiệu</h2>
+            <div class="flex flex-col md:flex-row items-start gap-12">
+                <!-- Cột ảnh -->
+                <div class="md:w-1/2 scroll-animate md:ml-8">
+                    <img src="img/img_about.png" alt="Giới thiệu bản thân"
+                        class="rounded-lg shadow-xl w-full md:w-2/3 mx-auto" style="width: 60%;">
+                </div>
+
+                <!-- Cột text -->
+                <div class="md:w-1/2 scroll-animate" style="transition-delay:200ms;">
+                    <p class="text-lg text-gray-600 leading-relaxed mb-4">
+                        Halo! Tôi là Nguyễn Vũ Đạt <br>
+                        Sinh nhật: 02/09/2003 <br>
+                        Là sinh viên năm 2 Ngành Công nghệ Thông tin tại Trường Đại học Bình Dương, tôi là một chàng
+                        sinh viên ít nói, đa tình, hiếu học nhưng có vẻ hơi lười. Không có nhiều sở thích về thể thao nhưng
+                        lại khá hứng thứ với game mobile
+                    </p>
+                    <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                        Chuyên môn của tôi bao gồm HTML, CSS, JavaScript, và các framework hiện đại như React và Vue.
+                        Tôi luôn sẵn sàng học hỏi những công nghệ mới để nâng cao kỹ năng của mình.
+                    </p>
+                    <h3 class="text-xl font-semibold mb-4">Kỹ năng của tôi</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="bg-indigo-100 text-indigo-800 text-sm font-medium px-4 py-2 rounded-full">HTML</span>
+                        <span
+                            class="bg-indigo-100 text-indigo-800 text-sm font-medium px-4 py-2 rounded-full">CSS</span>
+                        <span
+                            class="bg-indigo-100 text-indigo-800 text-sm font-medium px-4 py-2 rounded-full">JavaScript</span>
+                        <span
+                            class="bg-indigo-100 text-indigo-800 text-sm font-medium px-4 py-2 rounded-full">React</span>
+                        <span
+                            class="bg-indigo-100 text-indigo-800 text-sm font-medium px-4 py-2 rounded-full">Node.js</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-4 py-2 rounded-full">Tailwind
+                            CSS</span>
+                        <span
+                            class="bg-indigo-100 text-indigo-800 text-sm font-medium px-4 py-2 rounded-full">Figma</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-4 py-2 rounded-full">Thách đấu Liên Quân</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-4 py-2 rounded-full">Chí tôn PUBG Mobile</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Social -->
+        <section id="social" class="py-20 bg-gray-100 -mx-6 px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 scroll-animate">Kết bạn nhé</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto scroll-animate" style="transition-delay: 150ms;">
+                Đây là một số mạng xã hội mình đang sử dụng. Hân hạnh được làm quen ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧
+            </p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- GitHub Card -->
+                <a href="https://github.com/Nor293" target="_blank" class="bg-white p-8 rounded-lg shadow-lg text-center social-card transition duration-300 scroll-animate" style="transition-delay: 300ms;">
+                    <i data-lucide="github" class="w-16 h-16 mx-auto mb-4 text-gray-800"></i>
+                    <h3 class="text-xl font-semibold text-gray-900">GitHub</h3>
+                    <p class="text-indigo-600 mt-1 font-semibold">@Nor293</p>
+                </a>
+                <!-- TikTok Card -->
+                <a href="https://www.tiktok.com/@ng.vdat293" target="_blank" class="bg-white p-8 rounded-lg shadow-lg text-center social-card transition duration-300 scroll-animate" style="transition-delay: 450ms;">
+                    <svg class="w-16 h-16 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                    </svg>
+                    <h3 class="text-xl font-semibold text-gray-900">TikTok</h3>
+                    <p class="text-indigo-600 mt-1 font-semibold">@ng.vdat293</p>
+                </a>
+                <!-- Facebook Card -->
+                <a href="https://www.facebook.com/ng.vdat293" target="_blank" class="bg-white p-8 rounded-lg shadow-lg text-center social-card transition duration-300 scroll-animate" style="transition-delay: 600ms;">
+                    <i data-lucide="facebook" class="w-16 h-16 mx-auto mb-4 text-blue-600"></i>
+                    <h3 class="text-xl font-semibold text-gray-900">Facebook</h3>
+                    <p class="text-indigo-600 mt-1 font-semibold">Nguyễn Đạt</p>
+                </a>
+                <!-- Instagram Card -->
+                <a href="https://www.instagram.com/ng.vdat293" target="_blank" class="bg-white p-8 rounded-lg shadow-lg text-center social-card transition duration-300 scroll-animate" style="transition-delay: 750ms;">
+                    <i data-lucide="instagram" class="w-16 h-16 mx-auto mb-4 text-pink-500"></i>
+                    <h3 class="text-xl font-semibold text-gray-900">Instagram</h3>
+                     <p class="text-indigo-600 mt-1 font-semibold">@ng.vdat293</p>
+                </a>
+            </div>
+        </section>
+                <!-- Projects Section -->
+        <section id="projects" class="py-20">
+            <h2 class="text-4xl font-bold text-center mb-12 scroll-animate">Một số dự án nhỏ</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden project-card transition duration-300 scroll-animate">
+                    <img src="img/pj_1.png" alt="Ảnh dự án 1" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Quiz</h3>
+                        <p class="text-gray-600 mb-4">Dự án tạo một web quiz để cho mọi thành viên trong nhóm sử dụng học tập</p>
+                        <a href="https://quizqp3.netlify.app/" class="text-indigo-600 font-semibold hover:underline">Xem chi tiết &rarr;</a>
+                    </div>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden project-card transition duration-300 scroll-animate" style="transition-delay: 200ms;">
+                    <img src="img/pj_2.png" alt="Ảnh dự án 2" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Date</h3>
+                        <p class="text-gray-600 mb-4">Tính ngày yêu nhau</p>
+                        <a href="https://6845cbc74a66e7fa5db0ece1--steady-swan-da8f80.netlify.app" class="text-indigo-600 font-semibold hover:underline">Xem chi tiết &rarr;</a>
+                    </div>
+                </div>
+        </section>
+                <!-- Contact Section -->
+        <section id="contact" class="py-20">
+            <div class="scroll-animate">
+                <h2 class="text-4xl font-bold text-center mb-4">Liên hệ với tôi</h2>
+                <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                    Tôi luôn sẵn lòng lắng nghe các cơ hội mới. Hãy liên hệ với tôi qua email hoặc các mạng xã hội bên dưới.
+                </p>
+                <div class="text-center">
+                    <a href="mailto:vudat0292003@gmail.com" class="inline-block bg-indigo-600 text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:bg-indigo-700 transition duration-300 text-lg">
+                        Gửi Email
+                    </a>
+                    <div class="mt-8 flex justify-center space-x-6">
+                        <a href="https://www.facebook.com/ng.vdat293" class="text-gray-500 hover:text-indigo-600 transition duration-300">
+                            <i data-lucide="facebook" class="w-8 h-8"></i>
+                        </a>
+                        <a href="https://www.instagram.com/ng.vdat293" class="text-gray-500 hover:text-indigo-600 transition duration-300">
+                            <i data-lucide="instagram" class="w-8 h-8"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@ng.vdat293" class="text-gray-500 hover:text-indigo-600 transition duration-300">
+                           <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+        <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>Have a good day. Love you ⸜(｡˃ ᵕ ˂ )⸝♡</p>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+</body>
+
+</html>
